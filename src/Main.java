@@ -26,11 +26,11 @@
 Также создайте методы класса для выполнения арифметических операций
 (сложение, вычитание, умножение, деление, и т.д.).
 
-Задание 1
+Задание 5
 К уже реализованному классу «Человек» добавьте статический метод, который
 при вызове возвращает количество созданных объектов класса «Человек».
 
-Задание 2
+Задание 6
 Создайте класс для подсчета площади геометрических фигур. Класс
 должен предоставлять функциональность для подсчета площади треугольника
 по разным формулам, площади прямоугольника, площади квадрата, площади
@@ -38,19 +38,19 @@
 помощью статических методов. Также класс должен считать количество
 подсчетов площади и возвращать это значение с помощью статического метода.
 
-Задание 3
+Задание 7
 Создайте класс для подсчета максимума из четырех аргументов, минимума из
 четырех аргументов, среднеарифметического из четырех аргументов, факториала
 аргумента. Функциональность надо реализовать в виде статических методов.
 
-Задание 4
+Задание 8
 Создайте класс Human, который будет содержать информацию о человеке.
 С помощью механизма наследования, реализуйте класс Builder (содержит
 информацию о строителе), класс Sailor (содержит информацию о моряке),
 класс Pilot (содержит информацию о летчике).
 Каждый из классов должен содержать необходимые для работы методы.
 
-Задание 5
+Задание 9
 Создайте класс Passport (паспорт), который будет содержать паспортную
 информацию о гражданине заданной страны. С помощью механизма наследования,
 реализуйте класс ForeignPassport (загранпаспорт) производный от Passport.
@@ -58,20 +58,20 @@
 также данные о визах, номер заграничного паспорта.
 Каждый из классов должен содержать необходимые методы.
 
-Задание 6
+Задание 10
 Создать абстрактный базовый класс Worker (работника) с методом Print().
 Создайте четыре производных класса: President, Security, Manager, Engineer.
 Переопределите метод.
 Print() для вывода информации, соответствующей каждому типу работника.
 
-Задание 7
+Задание 11
 Создайте абстрактный базовый класс «Фигура» с абстрактным методом для
 подсчета площади. Создайте производные классы: прямоугольник, круг,
 прямоугольный треугольник, трапеция со своими реализациями метода для
 подсчета площади. Для проверки определите массив ссылок на абстрактный
 класс, которым присваиваются адреса различных объектов классов-потомков.
 
-Задание 8
+Задание 12
 Создайте интерфейс IShow. В нём должно быть два метода void Print() и
 void Print(String info). Метод Print() отображает информацию, метод
 Print(String info) отображает информацию и то информационное сообщение,
@@ -96,7 +96,10 @@ public class Main {
         //createHuman();
         //createCity();
         //createCountry();
-        createFraction();
+        //createFraction();
+        //countCreates();
+        //areaCalc();
+        mathFunc();
     }
 
     private static void createHuman(){
@@ -133,15 +136,65 @@ public class Main {
         country.outputData();
     }
     private static void createFraction(){
-        Human human = new Human();
-        human.inputData();
+        System.out.println("Введите первую дробь:");
+        Fraction fraction1 = new Fraction();
+        fraction1.inputData();
         System.out.println("Вы ввели:");
-        human.outputData();
-        System.out.println("Номер телефона указан неверно: " + human.getPhone());
-        System.out.print("Введите новый номер телефона:>");
-        human.setPhone(scanner.nextLine());
-        System.out.println("Данные обновлены:");
-        human.outputData();
+        fraction1.outputData();
+        System.out.println("Введите вторую дробь:");
+        Fraction fraction2 = new Fraction();
+        fraction2.inputData();
+        System.out.println("Вы ввели:");
+        fraction2.outputData();
+
+        Fraction sum = fraction1.add(fraction2);
+        System.out.print("Сумма дробей: ");
+        sum.outputData();
+        Fraction sub = fraction1.subtract(fraction2);
+        System.out.print("Разность дробей: ");
+        sub.outputData();
+        Fraction mult = fraction1.multiply(fraction2);
+        System.out.print("Произведение дробей: ");
+        mult.outputData();
+        Fraction div = fraction1.divide(fraction2);
+        System.out.print("Частное дробей: ");
+        div.outputData();
+    }
+    private static void countCreates(){
+        Human human = new Human();
+        Human human2 = new Human("John Doe","01/01/2000","+7987654123","Moscow","Russia","street");
+        System.out.print("Было создано " + human2.getCount() + " экземпляров класса Human");
+    }
+    private static void areaCalc(){
+        double tr1 = AreaCalculator.triangleArea(12, 6); // основание 12, высота 6
+        double tr2 = AreaCalculator.triangleArea(5, 10, 15); // стороны 5, 10, 15
+        double rect = AreaCalculator.rectangleArea(7, 10);
+        double square = AreaCalculator.squareArea(10);
+        double rhombus = AreaCalculator.rhombusArea(5, 7);
+        System.out.println("Площадь треугольника (основание/высота): " + tr1);
+        System.out.println("Площадь треугольника (стороны): " + tr2);
+        System.out.println("Площадь прямоугольника: " + rect);
+        System.out.println("Площадь квадрата: " + square);
+        System.out.println("Площадь ромба: " + rhombus);
+        System.out.println("Всего расчётов: " + AreaCalculator.getCalcCount());
+    }
+    private static void mathFunc(){
+        int arg1 = 3;
+        int arg2 = 5;
+        int arg3 = 10;
+        int arg4 = 30;
+        System.out.println("Минимальное число из " +
+                arg1 + ", " +
+                arg2 + ", " +
+                arg3 + ", " +
+                arg4 + " это - " +
+                MathFunctions.min4four(arg1, arg2, arg3, arg4) + ",\n" +
+                "максимальное - " +
+                MathFunctions.max4four(arg1, arg2, arg3, arg4) + ",\n" +
+                "среднее арифметическое - " +
+                MathFunctions.avarage4four(arg1, arg2, arg3, arg4) + ",\n" +
+                "а факториал числа " + arg1 + " равен " +
+                MathFunctions.factorial(arg1));
     }
 }
 

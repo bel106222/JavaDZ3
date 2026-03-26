@@ -8,7 +8,24 @@ public class Human {
     private String city;
     private String country;
     private String address;
+    private static int counter = 0;
     private static final Scanner scanner = new Scanner(System.in);
+
+    // Конструктор по умолчанию
+    public Human() {
+        counter++; // Увеличиваем счётчик при создании объекта
+    }
+
+    // Конструктор с параметрами
+    public Human(String fullName, String birthDate, String phone, String city, String country, String address) {
+        this.fullName = fullName;
+        this.birthDate = birthDate;
+        this.phone = phone;
+        this.city = city;
+        this.country = country;
+        this.address = address;
+        counter++; // Увеличиваем счётчик при создании объекта
+    }
 
     // Метод для ввода данных с клавиатуры
     public void inputData() {
@@ -73,5 +90,8 @@ public class Human {
     public void setAddress(String address) {
         this.address = address;
     }
-
+    // Статический метод для получения количества созданных объектов
+    public static int getCount() {
+        return counter;
+    }
 }
