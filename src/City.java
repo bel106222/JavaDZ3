@@ -10,6 +10,23 @@ public class City {
     private String phoneCode ;
     private static final Scanner scanner = new Scanner(System.in);
 
+    public City(){}
+
+    public City(
+            String title,
+            String region,
+            String country,
+            String population,
+            String postalCode,
+            String phoneCode){
+        this.title = title;
+        this.region = region;
+        this.country = country;
+        this.population = population;
+        this.postalCode = postalCode;
+        this.phoneCode = phoneCode;
+    }
+
     // Метод для ввода данных с клавиатуры
     public void inputData() {
         System.out.print("Введите название города:>");

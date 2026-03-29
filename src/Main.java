@@ -84,6 +84,8 @@ Print(String info) отображает информацию и то инфор�
 Напишите код для тестирования полученной функциональности.
  */
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -93,13 +95,48 @@ public class Main {
     public static void main(String[] args) {
 
         IO.println(String.format("ДОМАШНЕЕ ЗАДАНИЕ 3"));
-        //createHuman();
-        //createCity();
-        //createCountry();
-        //createFraction();
-        //countCreates();
-        //areaCalc();
-        mathFunc();
+        for (int i = 1; i <= 12; i++) {
+            System.out.println("Задание №" + i);
+            switch(i)
+            {
+                case 1:
+                    createHuman();
+                    break;
+                case 2:
+                    createCity();
+                    break;
+                case 3:
+                    createCountry();
+                    break;
+                case 4:
+                    createFraction();
+                    break;
+                case 5:
+                    countCreates();
+                    break;
+                case 6:
+                    areaCalc();
+                    break;
+                case 7:
+                    mathFunc();
+                    break;
+                case 8:
+                    childs();
+                    break;
+                case 9:
+                    foreignPassport();
+                    break;
+                case 10:
+                    work();
+                    break;
+                case 11:
+                    shapes();
+                    break;
+                case 12:
+                    showArray();
+                    break;
+            }
+        }
     }
 
     private static void createHuman(){
@@ -163,11 +200,11 @@ public class Main {
     private static void countCreates(){
         Human human = new Human();
         Human human2 = new Human("John Doe","01/01/2000","+7987654123","Moscow","Russia","street");
-        System.out.print("Было создано " + human2.getCount() + " экземпляров класса Human");
+        System.out.println("Было создано " + human2.getCount() + " экземпляров класса Human");
     }
     private static void areaCalc(){
         double tr1 = AreaCalculator.triangleArea(12, 6); // основание 12, высота 6
-        double tr2 = AreaCalculator.triangleArea(5, 10, 15); // стороны 5, 10, 15
+        double tr2 = AreaCalculator.triangleArea(5, 11, 16); // стороны 5, 11, 16
         double rect = AreaCalculator.rectangleArea(7, 10);
         double square = AreaCalculator.squareArea(10);
         double rhombus = AreaCalculator.rhombusArea(5, 7);
@@ -195,6 +232,109 @@ public class Main {
                 MathFunctions.avarage4four(arg1, arg2, arg3, arg4) + ",\n" +
                 "а факториал числа " + arg1 + " равен " +
                 MathFunctions.factorial(arg1));
+    }
+    private static void childs(){
+        Builder builder = new Builder(
+                "Иванов И.И.",
+                "01.01.2001",
+                "+78910111213",
+                "Москва",
+                "Россия",
+                "ул.Ленина, 1",
+                "разнорабочий"
+                );
+        Sailor sailor = new Sailor(
+                "Петров П.П.",
+                "01.01.2000",
+                "+78910111216",
+                "Владивосток",
+                "Россия",
+                "ул.Мира, 1",
+                "Тихоокеанский"
+        );
+        Pilot pilot = new Pilot(
+                "Сидоров С.С.",
+                "01.01.2002",
+                "+78910111219",
+                "Ставрополь",
+                "Россия",
+                "ул.Октября, 1",
+                "МЧС"
+        );
+        System.out.println(builder.toString());
+        System.out.println(sailor.toString());
+        System.out.println(pilot.toString());
+    }
+    private static void foreignPassport(){
+        Human human = new Human(
+                "Иванов И.И.",
+                "01.01.2001",
+                "+78910111213",
+                "Москва",
+                "Россия",
+                "ул.Ленина, 1"
+        );
+        List<City> cities = new ArrayList<>();
+        City city = new City(
+                "Вашингтон",
+                "Округ Колумбия",
+                "США",
+                "0,7 млн.",
+                "20408",
+                "202");
+        cities.add(city);
+        Country country = new Country(
+                "США",
+                "Северная Америка",
+                "350 млн.",
+                "Вашингтон",
+                "+1");
+        country.setCities(cities);
+        List<Visa> visa = new ArrayList<>();
+        visa.add(new Visa("№1","01/01/2020", country));
+        visa.add(new Visa("№2","01/01/2022", country));
+        ForeignPassport fPassport = new ForeignPassport(
+                human,
+                "№0000001",
+                "ОВД г.Москва",
+                "01/01/2001",
+                visa);
+        System.out.println(fPassport.toString());
+    }
+    private static void work(){
+        List<Worker> workers = new ArrayList<>();
+        workers.add(new President("Иванов Иван Иванович", "1С"));
+        workers.add(new Manager("Петров Пётр Петрович", "Прямые продажи"));
+        workers.add(new Engineer("Сидоров Сидор Сидорович", "Java-разработка"));
+        workers.add(new Security("Алексеев Алексей Алексеевич", "Вход №1"));
+        for (Worker worker : workers) {
+            worker.print();
+        }
+    }
+    private static void shapes(){
+        // Массив ссылок на абстрактный класс Shape
+        Shape[] shapes = new Shape[4];
+        // Присваиваем адреса объектов конкретных классов
+        shapes[0] = new Rectangle(7, 12);
+        shapes[1] = new Circle(5);
+        shapes[2] = new RightTriangle(5, 7);
+        shapes[3] = new Trapezoid(3, 5, 4);
+        // Перебираем массив и вызываем метод для каждой фигуры
+        for(Shape shape : shapes) {
+            System.out.println("Фигура: " + shape.name +
+                    ", идентификатор: " + System.identityHashCode(shape) +
+                    ", площадь: " + shape.calculateArea());
+        }
+    }
+    private static void showArray(){
+        int[] numbers = {1, 2, 3, 4, 5};
+        Array array = new Array(numbers);
+
+        System.out.println("Вызов Print():");
+        array.Print();
+
+        System.out.println("Вызов Print(String info):");
+        array.Print("Переданный массив");
     }
 }
 

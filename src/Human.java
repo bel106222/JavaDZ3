@@ -2,12 +2,12 @@ import java.util.Scanner;
 
 public class Human {
     // Поля класса
-    private String fullName;
-    private String birthDate;
-    private String phone;
-    private String city;
-    private String country;
-    private String address;
+    protected String fullName;
+    protected String birthDate;
+    protected String phone;
+    protected String city;
+    protected String country;
+    protected String address;
     private static int counter = 0;
     private static final Scanner scanner = new Scanner(System.in);
 

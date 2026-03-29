@@ -12,6 +12,21 @@ public class Country {
     private List<City> cities = new ArrayList<>();
     private static final Scanner scanner = new Scanner(System.in);
 
+    public Country(){}
+
+    public Country(
+            String countryName,
+            String continent,
+            String population,
+            String capital,
+            String phoneCode){
+        this.countryName = countryName;
+        this.continent = continent;
+        this.population = population;
+        this.capital = capital;
+        this.phoneCode = phoneCode;
+    }
+
     // Метод для ввода данных с клавиатуры
     public void inputData() {
         System.out.print("Введите название страны:>");
@@ -42,7 +57,7 @@ public class Country {
         System.out.println("\tКоличество жителей: " + population);
         System.out.println("\tНазвание столицы: " + capital);
         System.out.println("\tТелефонный код города: " + phoneCode);
-        System.out.print("Города страны: ");
+        System.out.print("\tГорода страны: ");
         for (City city : cities) {
             System.out.print(city.getTitle() + ", ");
         }
